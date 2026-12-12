@@ -36,7 +36,7 @@ const expected = {
 }
 
 const testDefinition = {
-  excelFileName: 'dt_multiplicity.xls',
+  excelFileName: 'dt_multiplicity.xlsx',
   excelTableNames: ['multiplicity'],
   validator: new Validator(expected),
   tableName: 'multiplicity'

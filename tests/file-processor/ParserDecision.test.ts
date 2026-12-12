@@ -11,15 +11,15 @@ import {
 import type { TableDecisionInterface } from '../../src/model-decision/index.js'
 
 const fixturesDir = path.join(import.meta.dirname, 'fixtures')
-const dataFile = path.join(fixturesDir, 'decision/decision_table.xls')
+const dataFile = path.join(fixturesDir, 'decision/decision_table.xlsx')
 const dataFileDoubleField = path.join(fixturesDir, 'decision/double_field.xlsx')
 const dataFileSingleRow = path.join(
   fixturesDir,
-  'decision/decision_table_singleRow.xls'
+  'decision/decision_table_singleRow.xlsx'
 )
 const dataFileSingleRowSections = path.join(
   fixturesDir,
-  'decision/decision_table_mini_singleRowSection.xls'
+  'decision/decision_table_mini_singleRowSection.xlsx'
 )
 
 const dataFileMissingSectionType = path.join(

@@ -28,7 +28,7 @@ test('the constructor honours the tables it requires', async () => {
 
   const fileProcessor = createDefaultFileProcessor(logger)
   await fileProcessor.load([
-    path.join(import.meta.dirname, 'fixtures', 'dt_easy.xls')
+    path.join(import.meta.dirname, 'fixtures', 'dt_easy.xlsx')
   ])
 
   const tables: Record<string, TableInterface> = {}

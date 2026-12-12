@@ -88,7 +88,7 @@ const expected = {
 
 test('NeverExecute', async () => {
   const excelTableNames = ['CreatePerson_mini', 'Master']
-  const excelFileName = 'decision_table_neverExecute.xls'
+  const excelFileName = 'decision_table_neverExecute.xlsx'
 
   // Clear the log entries
   const logger = getLoggerMemory()

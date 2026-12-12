@@ -19,10 +19,9 @@ test('load files', async () => {
 
   const fileProcessor = new FileProcessor({ logger: LOGGER })
   fileProcessor.registerImporter('xlsx', importer)
-  fileProcessor.registerImporter('xls', importer)
   fileProcessor.registerParser('<DECISION_TABLE>', parser)
 
-  const fileNames = getFilenames(['decision/decision_table_neverExecute.xls'])
+  const fileNames = getFilenames(['decision/decision_table_neverExecute.xlsx'])
   await fileProcessor.load(fileNames)
 
   expect(LOGGER.entries.error).toEqual([])

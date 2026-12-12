@@ -19,10 +19,9 @@ const importer = new ImporterXlsx()
 test('load file with tags and filter', async () => {
   const fileProcessor = new FileProcessor({ logger })
   fileProcessor.registerImporter('xlsx', importer)
-  fileProcessor.registerImporter('xls', importer)
   fileProcessor.registerParser('<DECISION_TABLE>', parser)
 
-  const fileNames = getFilenames(['decision/tag_and_filter.xls'])
+  const fileNames = getFilenames(['decision/tag_and_filter.xlsx'])
 
   await fileProcessor.load(fileNames)
 
@@ -31,12 +30,12 @@ test('load file with tags and filter', async () => {
   expect(fileProcessor.tables[1].tableName).toEqual('Address')
 
   const tablePerson = parser.parse({
-    fileName: 'tag_and_filter.xls',
+    fileName: 'tag_and_filter.xlsx',
     importer,
     sheetName: 'Person'
   })
   const tableAddress = parser.parse({
-    fileName: 'tag_and_filter.xls',
+    fileName: 'tag_and_filter.xlsx',
     sheetName: 'Address',
     importer
   })

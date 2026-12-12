@@ -19,13 +19,12 @@ test('load files', async () => {
 
   const fileProcessor = new FileProcessor({ logger: LOGGER })
   fileProcessor.registerImporter('xlsx', importer)
-  fileProcessor.registerImporter('xls', importer)
   fileProcessor.registerParser('<DECISION_TABLE>', parser)
   fileProcessor.registerParser('<MATRIX_TABLE>', parser)
 
   const fileNames = getFilenames([
-    'matrix/action_on_person.xls',
-    'matrix/matrix_table.xls'
+    'matrix/action_on_person.xlsx',
+    'matrix/matrix_table.xlsx'
   ])
   await fileProcessor.load(fileNames)
 
@@ -36,21 +35,21 @@ test('load files', async () => {
       name: 'Action on Person',
       type: 'dummyModel',
       tableMeta: {
-        fileName: path.join(FIXTURES, 'matrix', 'action_on_person.xls')
+        fileName: path.join(FIXTURES, 'matrix', 'action_on_person.xlsx')
       }
     },
     {
       name: 'Action on Person invalid meta',
       type: 'dummyModel',
       tableMeta: {
-        fileName: path.join(FIXTURES, 'matrix', 'action_on_person.xls')
+        fileName: path.join(FIXTURES, 'matrix', 'action_on_person.xlsx')
       }
     },
     {
       name: 'Aktion auf Tour',
       type: 'dummyModel',
       tableMeta: {
-        fileName: path.join(FIXTURES, 'matrix', 'matrix_table.xls')
+        fileName: path.join(FIXTURES, 'matrix', 'matrix_table.xlsx')
       }
     }
   ])
@@ -61,13 +60,12 @@ test('load files: generator switch', async () => {
 
   const fileProcessor = new FileProcessor({ logger: LOGGER })
   fileProcessor.registerImporter('xlsx', importer)
-  fileProcessor.registerImporter('xls', importer)
   fileProcessor.registerParser(
     '<DECISION_TABLE>',
     new ParserDecision({ logger: LOGGER })
   )
 
-  const fileNames = getFilenames(['decision/generator_switch.xls'])
+  const fileNames = getFilenames(['decision/generator_switch.xlsx'])
 
   await fileProcessor.load(fileNames)
 

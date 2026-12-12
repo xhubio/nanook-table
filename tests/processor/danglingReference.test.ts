@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterAll, expect, test } from 'vitest'
-import XLSX from 'xlsx'
+import ExcelJS from 'exceljs'
 
 import { createDefaultFileProcessor } from '../../src/processor/defaults.js'
 import { getLoggerMemory } from '../../src/logger/index.js'
@@ -43,7 +43,7 @@ const TEMP = fs.mkdtempSync(path.join(os.tmpdir(), 'nanook-dangling-'))
 afterAll(() => fs.rmSync(TEMP, { recursive: true, force: true }))
 
 /** A minimal decision table whose only reference points nowhere. */
-const buildWorkbook = (): string => {
+const buildWorkbook = async (): Promise<string> => {
   const rows = [
     ['<DECISION_TABLE>', '', '', '', '', 'OK_1'],
     ['Execute', 'ExecuteSection', '', '', '', 'T'],
@@ -58,10 +58,10 @@ const buildWorkbook = (): string => {
     ['', '', 'accepted', '', '', 'x'],
     ['<END>', '', '', '', '', '']
   ]
-  const workbook = XLSX.utils.book_new()
-  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(rows), 'Probe')
+  const workbook = new ExcelJS.Workbook()
+  workbook.addWorksheet('Probe').addRows(rows)
   const file = path.join(TEMP, 'dangling.xlsx')
-  XLSX.writeFile(workbook, file)
+  await workbook.xlsx.writeFile(file)
   return file
 }
 
@@ -71,7 +71,7 @@ test('a dangling reference is logged, does not throw, and still emits the testca
   logger.writeConsole = false
 
   const fileProcessor = createDefaultFileProcessor(logger)
-  await fileProcessor.load([buildWorkbook()])
+  await fileProcessor.load([await buildWorkbook()])
 
   // 1. Loading says nothing at all — references are not resolved yet.
   expect(logger.entries.error ?? []).toHaveLength(0)

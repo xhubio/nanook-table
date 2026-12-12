@@ -64,7 +64,7 @@ const expected = {
 }
 
 const personNoRef = {
-  excelFileName: 'dt_easy.xls',
+  excelFileName: 'dt_easy.xlsx',
   excelTableNames: ['Person_no_ref'],
   validator: new Validator(expected),
   tableName: 'Person_no_ref'

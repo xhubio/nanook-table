@@ -75,7 +75,7 @@ Releases the loaded file data to free memory. Call this after parsing is complet
 
 ## ImporterXlsx
 
-XLSX implementation of `ImporterInterface`. Uses the `xlsx` library to read Excel files (.xlsx, .xls). The constructor takes `{ logger? }`.
+XLSX implementation of `ImporterInterface`. Uses the `exceljs` library to read Excel files (`.xlsx`). The legacy `.xls` format is not supported since 4.0.0: `loadFile` rejects such a file with a message that says to save it as `.xlsx`. The constructor takes `{ logger? }`.
 
 ### Properties
 
@@ -148,7 +148,7 @@ for (const table of fp.tables) {
 
 #### `registerImporter(extension: string, importer: ImporterInterface): void`
 
-Registers the importer for files with the given extension, without the dot (`'xlsx'`, `'xls'`).
+Registers the importer for files with the given extension, without the dot (`'xlsx'`).
 
 #### `registerParser(tableType: string, parser: ParserInterface): void`
 

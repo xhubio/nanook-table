@@ -98,7 +98,7 @@ import {
 - **Max 3 function parameters**
 - **No namespace imports** — `import { specific } from 'module'`, not `import * as mod from 'module'`
 - **ESM imports**: Always use `.js` extension in relative imports (TypeScript NodeNext resolution)
-- **xlsx import**: Use `import XLSX from 'xlsx'` (default import), NOT `import * as XLSX from 'xlsx'` — the namespace import breaks at runtime
+- **Spreadsheets**: read with `exceljs` (`import ExcelJS from 'exceljs'`), `.xlsx` only. The `xlsx` (SheetJS) package is not a dependency any more; legacy `.xls` files are rejected
 - **Async rules**: `require-await` and `no-floating-promises` enforced by ESLint
 - **TSDoc**: Syntax warnings enabled via ESLint plugin
 
@@ -123,6 +123,6 @@ Key domain concepts for understanding the codebase:
 ## Common Pitfalls
 
 1. `createDefaultGeneratorRegistry()` registers only `faker` — register every other generator; `new DataGeneratorRegistry()` is empty
-2. xlsx must be imported as default import, not namespace import
+2. Workbooks are `.xlsx`; a legacy `.xls` must be saved as `.xlsx` first
 3. ExecuteSection boolean values must match `/^[tyj]$|^1$|^yes$|^ja$|^si$|^true$|^ok$/i` — `'x'` is NOT recognized as true
 4. Relative imports need `.js` extension (ESM NodeNext resolution)

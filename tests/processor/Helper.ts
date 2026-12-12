@@ -34,7 +34,6 @@ function createFileProcessor() {
 
     fileProcessor = new FileProcessor({ logger: LOGGER })
     fileProcessor.registerImporter('xlsx', importer)
-    fileProcessor.registerImporter('xls', importer)
     fileProcessor.registerParser('<DECISION_TABLE>', parserDecision)
     fileProcessor.registerParser('<MATRIX_TABLE>', parserMatrix)
     fileProcessor.registerParser('<SPECIFICATION_TABLE>', parserSpecification)

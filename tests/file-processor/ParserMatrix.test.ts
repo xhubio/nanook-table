@@ -6,7 +6,7 @@ import { ParserMatrix } from '../../src/file-processor/parser/ParserMatrix.js'
 import { LoggerMemory } from '../../src/logger/index.js'
 
 const fixturesDir = path.join(import.meta.dirname, 'fixtures')
-const filename = path.join(fixturesDir, 'matrix/action_on_person.xls')
+const filename = path.join(fixturesDir, 'matrix/action_on_person.xlsx')
 
 test('Should return an empty table as column and row meta entries are missing', async () => {
   const logger = new LoggerMemory()
