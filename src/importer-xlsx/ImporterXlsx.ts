@@ -1,4 +1,4 @@
-import XLSX from 'xlsx'
+import ExcelJS from 'exceljs'
 import SpreadsheetColumn from 'spreadsheet-column'
 import { ImporterInterface } from './ImporterInterface.js'
 import { LoggerInterface, LoggerMemory } from '../logger/index.js'
@@ -13,12 +13,23 @@ export interface ImporterXlsxOptions {
   logger?: LoggerInterface
 }
 
+/** The numeric codes the spreadsheet format stores for error values. */
+const ERROR_CODES: Record<string, number> = {
+  '#NULL!': 0,
+  '#DIV/0!': 7,
+  '#VALUE!': 15,
+  '#REF!': 23,
+  '#NAME?': 29,
+  '#NUM!': 36,
+  '#N/A': 42
+}
+
 /**
  * An importer for loading Excel spreadsheets.
  *
  * This class implements the ImporterInterface to load Excel files,
  * store the sheets internally, and provide access to individual cell values.
- * It uses the XLSX library to read the file and SpreadsheetColumn to convert column indices.
+ * It uses the exceljs library to read the file (`.xlsx` only; the legacy `.xls` format is not supported) and SpreadsheetColumn to convert column indices.
  */
 export class ImporterXlsx implements ImporterInterface {
   /** Logger instance used for logging operations. */
@@ -27,7 +38,10 @@ export class ImporterXlsx implements ImporterInterface {
   /**
    * A map storing the loaded worksheets by their sheet names.
    */
-  sheets: Map<string, XLSX.WorkSheet> = new Map<string, XLSX.WorkSheet>()
+  sheets: Map<string, ExcelJS.Worksheet> = new Map<string, ExcelJS.Worksheet>()
+
+  /** True if the loaded workbook counts dates from 1904 instead of 1900. */
+  private date1904 = false
 
   /**
    * An array of sheet names in the order they appear in the workbook.
@@ -59,30 +73,35 @@ export class ImporterXlsx implements ImporterInterface {
    */
   clear(): void {
     this._sheetNames = []
-    this.sheets = new Map<string, XLSX.WorkSheet>()
+    this.sheets = new Map<string, ExcelJS.Worksheet>()
   }
 
   /**
    * Loads an Excel file and stores its worksheets internally.
    *
-   * This method reads the specified file using the XLSX library, extracts the sheet names,
+   * This method reads the specified `.xlsx` file using the exceljs library, extracts the sheet names,
    * and populates the internal sheets map with each worksheet.
    *
    * @param fileName - The path or name of the Excel file to load.
    * @returns A promise that resolves when the file has been successfully loaded.
    */
-  // eslint-disable-next-line require-await
   async loadFile(fileName: string) {
     this.filename = fileName
     this.sheets = new Map()
     this._sheetNames = []
-    const workbook = XLSX.readFile(fileName)
+    if (/\.xls$/i.test(fileName)) {
+      throw new Error(
+        `The file '${fileName}' is a legacy .xls workbook. Only .xlsx is supported: open it in a spreadsheet application and save it as .xlsx`
+      )
+    }
+    const workbook = new ExcelJS.Workbook()
+    await workbook.xlsx.readFile(fileName)
+    this.date1904 = workbook.properties.date1904 === true
 
     // Store each sheet in the internal map and record its name.
-    workbook.SheetNames.forEach((sheetName) => {
-      this._sheetNames.push(sheetName)
-      const sheet = workbook.Sheets[sheetName]
-      this.sheets.set(sheetName, sheet)
+    workbook.worksheets.forEach((sheet) => {
+      this._sheetNames.push(sheet.name)
+      this.sheets.set(sheet.name, sheet)
     })
   }
 
@@ -103,26 +122,70 @@ export class ImporterXlsx implements ImporterInterface {
     row: number
   ): number | string | undefined {
     const sheet = this.sheets.get(sheetName)
-    if (sheet !== undefined) {
-      const spreadRow: number = row + 1
-      const spreadColumn: string = this.converter.fromInt(column)
-      const address = `${spreadColumn}${spreadRow}`
-      const cell = sheet[address]
-      if (cell !== undefined) {
-        if (typeof cell.v === 'string') {
-          const val = cell.v.trim()
-          if (val.length === 0) {
-            return undefined
-          }
-          return val
-        }
-        return cell.v
-      }
-    } else {
+    if (sheet === undefined) {
       throw new Error(
         `The sheet with the name '${sheetName}' could not be found in the file '${this.filename}'`
       )
     }
+    const address = `${this.converter.fromInt(column)}${row + 1}`
+    const cell = sheet.getCell(address)
+    // exceljs repeats the value of a merged range in every cell of the range; only the top-left cell holds it.
+    if (cell.isMerged && cell.master.address !== cell.address) {
+      return undefined
+    }
+    // `cell.value` of a formula cell loses a cached result of 0; `cell.result` keeps it.
+    const value = this.plainValue(
+      cell.type === ExcelJS.ValueType.Formula
+        ? (cell.result as ExcelJS.CellValue)
+        : cell.value
+    )
+    if (typeof value === 'string') {
+      const val = value.trim()
+      return val.length === 0 ? undefined : val
+    }
+    return value
+  }
+
+  /**
+   * Reduces an exceljs cell value to what the table parsers work with: a string or a number.
+   *
+   * Formula cells yield their cached result, rich text and hyperlinks their plain text,
+   * dates the serial number of the spreadsheet, booleans `TRUE` / `FALSE`
+   * and error cells the numeric error code of the spreadsheet format (`#REF!` is 23).
+   *
+   * @param value - The value as exceljs delivers it.
+   * @returns The plain value, or undefined for an empty cell.
+   */
+  private plainValue(value: ExcelJS.CellValue): number | string | undefined {
+    if (value === null || value === undefined) {
+      return undefined
+    }
+    if (typeof value === 'string' || typeof value === 'number') {
+      return value
+    }
+    if (typeof value === 'boolean') {
+      return value ? 'TRUE' : 'FALSE'
+    }
+    if (value instanceof Date) {
+      // Days since the epoch of the workbook (1900 system: 1899-12-30, 1904 system: 1904-01-01).
+      const epoch = this.date1904
+        ? Date.UTC(1904, 0, 1)
+        : Date.UTC(1899, 11, 30)
+      return (value.getTime() - epoch) / 86_400_000
+    }
+    if ('richText' in value) {
+      return value.richText.map((part) => part.text).join('')
+    }
+    if ('error' in value) {
+      return ERROR_CODES[value.error] ?? value.error
+    }
+    if ('formula' in value || 'sharedFormula' in value) {
+      return this.plainValue(value.result as ExcelJS.CellValue)
+    }
+    if ('text' in value) {
+      return this.plainValue(value.text as ExcelJS.CellValue)
+    }
+    return undefined
   }
 
   /**

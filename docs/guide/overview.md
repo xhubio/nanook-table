@@ -64,7 +64,6 @@ const fileProcessor = new FileProcessor()
 const importer = new ImporterXlsx()
 
 fileProcessor.registerImporter('xlsx', importer)
-fileProcessor.registerImporter('xls', importer)
 ```
 
 ### FileProcessor

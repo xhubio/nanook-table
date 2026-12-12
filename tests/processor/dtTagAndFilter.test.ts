@@ -31,7 +31,7 @@ const expected = {
 }
 
 const addressTable = {
-  excelFileName: 'decision_tag_and_filter.xls',
+  excelFileName: 'decision_tag_and_filter.xlsx',
   excelTableNames: ['Person', 'Address'],
   validator: new Validator(expected),
   tableName: 'Address'

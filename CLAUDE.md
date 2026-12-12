@@ -17,7 +17,7 @@ npx vitest run tests/path/to/file.test.ts  # single test
 
 - **No semicolons** — Prettier removes them
 - **ESM**: Use `.js` extension in relative imports
-- **xlsx**: `import XLSX from 'xlsx'` (default import, NOT namespace)
+- **Spreadsheets**: read with `exceljs` (`import ExcelJS from 'exceljs'`), `.xlsx` only — the `xlsx` (SheetJS) package is not a dependency any more
 - **`createDefaultGeneratorRegistry()`** registers only `faker` — register every other generator manually; `new DataGeneratorRegistry()` is empty
 - **No namespace imports** — import only what you need
 - **Max 3 function parameters** (ESLint enforced)

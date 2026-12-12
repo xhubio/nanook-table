@@ -25,7 +25,7 @@ beforeAll(async () => {
 
 const dataFile = path.join(
   FIXTURES,
-  'decision_table_data_for_model_decision.xls'
+  'decision_table_data_for_model_decision.xlsx'
 )
 
 const logger = getLoggerMemory()
@@ -38,7 +38,6 @@ test('createDirectives', async () => {
 
   const fileProcessor = new FileProcessor({ logger })
   fileProcessor.registerImporter('xlsx', importer)
-  fileProcessor.registerImporter('xls', importer)
   fileProcessor.registerParser('<DECISION_TABLE>', parser)
   fileProcessor.registerParser('<MATRIX_TABLE>', parser)
   await fileProcessor.load([dataFile])
@@ -63,7 +62,7 @@ test('createDirectives', async () => {
       testcaseMeta: {
         fileName: path.join(
           FIXTURES,
-          'decision_table_data_for_model_decision.xls'
+          'decision_table_data_for_model_decision.xlsx'
         ),
         tableName: 'myTable',
         tableType: 'decision-table',
@@ -81,7 +80,7 @@ test('createDirectives', async () => {
       testcaseMeta: {
         fileName: path.join(
           FIXTURES,
-          'decision_table_data_for_model_decision.xls'
+          'decision_table_data_for_model_decision.xlsx'
         ),
         tableName: 'myTable',
         tableType: 'decision-table',
@@ -96,7 +95,7 @@ test('createDirectives', async () => {
       testcaseMeta: {
         fileName: path.join(
           FIXTURES,
-          'decision_table_data_for_model_decision.xls'
+          'decision_table_data_for_model_decision.xlsx'
         ),
         tableName: 'myTable',
         tableType: 'decision-table',
@@ -115,7 +114,7 @@ test('createDirectives', async () => {
       testcaseMeta: {
         fileName: path.join(
           FIXTURES,
-          'decision_table_data_for_model_decision.xls'
+          'decision_table_data_for_model_decision.xlsx'
         ),
         tableName: 'myTable',
         tableType: 'decision-table',
@@ -130,7 +129,7 @@ test('createDirectives', async () => {
       testcaseMeta: {
         fileName: path.join(
           FIXTURES,
-          'decision_table_data_for_model_decision.xls'
+          'decision_table_data_for_model_decision.xlsx'
         ),
 
         tableName: 'myTable',

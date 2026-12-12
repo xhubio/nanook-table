@@ -26,7 +26,7 @@ import { createOpts } from './Helper.js'
  *    empty without any error.
  *
  * The plain self reference (same table, no boundary crossed) is already covered
- * by 'dt_easy.xls' / 'Person_self_ref'. Only the crossing is new here.
+ * by 'dt_easy.xlsx' / 'Person_self_ref'. Only the crossing is new here.
  */
 test('self reference inside a referenced table resolves', async () => {
   const logger = getLoggerMemory()
@@ -36,7 +36,7 @@ test('self reference inside a referenced table resolves', async () => {
   const datei = path.join(
     import.meta.dirname,
     'fixtures',
-    'dt_subtable_selfref.xls'
+    'dt_subtable_selfref.xlsx'
   )
   const opts = await createOpts(['MainTable', 'SubTable'], [datei])
   const processor = opts.processor

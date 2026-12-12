@@ -7,7 +7,10 @@ import { ParserSpecification } from '../../src/file-processor/index.js'
 import { getLoggerMemory } from '../../src/logger/index.js'
 
 const fixturesDir = path.join(import.meta.dirname, 'fixtures')
-const filename = path.join(fixturesDir, 'specification/specification_table.xls')
+const filename = path.join(
+  fixturesDir,
+  'specification/specification_table.xlsx'
+)
 
 const logger = getLoggerMemory()
 logger.clear()

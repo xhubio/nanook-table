@@ -136,7 +136,7 @@ export class Validator {
 }
 
 const testDefinition = {
-  excelFileName: 'dt_generator_switch.xls',
+  excelFileName: 'dt_generator_switch.xlsx',
   excelTableNames: ['Person', 'Person_with_friend'],
   validator: new Validator(expected),
   tableName: 'Person_with_friend'

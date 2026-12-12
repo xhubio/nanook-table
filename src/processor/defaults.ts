@@ -61,6 +61,8 @@ export function createDefaultFileProcessor(logger: LoggerInterface) {
   const fileProcessor = new FileProcessor({ logger })
 
   fileProcessor.registerImporter('xlsx', importer)
+  // Legacy .xls is no longer readable. The importer stays registered for the extension
+  // so that such a file fails with a message that says what to do, not with 'no importer'.
   fileProcessor.registerImporter('xls', importer)
 
   fileProcessor.registerParser('<DECISION_TABLE>', parserDecision)

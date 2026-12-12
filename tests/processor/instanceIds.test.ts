@@ -50,7 +50,7 @@ async function run() {
   const logger = new LoggerMemory()
   const fileProcessor = createDefaultFileProcessor(logger)
   await fileProcessor.load([
-    path.join(import.meta.dirname, 'fixtures', 'dt_subtable_selfref.xls')
+    path.join(import.meta.dirname, 'fixtures', 'dt_subtable_selfref.xlsx')
   ])
   const tables: Record<string, TableInterface> = {}
   for (const table of fileProcessor.tables) tables[table.tableName] = table

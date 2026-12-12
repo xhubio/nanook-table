@@ -51,7 +51,7 @@ test('process() runs with the default registry and writer', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'nanook-default-writer-'))
   const fileProcessor = createDefaultFileProcessor(runLogger)
   await fileProcessor.load([
-    path.join(import.meta.dirname, 'fixtures', 'dt_multiplicity.xls')
+    path.join(import.meta.dirname, 'fixtures', 'dt_multiplicity.xlsx')
   ])
   const tables: Record<string, TableInterface> = {}
   for (const table of fileProcessor.tables) tables[table.tableName] = table

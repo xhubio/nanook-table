@@ -44,7 +44,7 @@ const expected = {
 }
 
 const testDefinition = {
-  excelFileName: 'dt_easy.xls',
+  excelFileName: 'dt_easy.xlsx',
   excelTableNames: ['Person_no_ref', 'Person_with_friend'],
   validator: new Validator(expected),
   tableName: 'Person_with_friend'

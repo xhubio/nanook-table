@@ -365,7 +365,7 @@ describe('Table', () => {
 
 describe('Example from real decision table', () => {
   test('tc1, should create the directives', async () => {
-    const fileName = 'decision_table_data_for_model_decision.xls'
+    const fileName = 'decision_table_data_for_model_decision.xlsx'
 
     const table = await deserializeTableFromFile(serialzedFile)
     const tc1 = table.getTestcaseForName('1')

@@ -52,7 +52,7 @@ const expected = {
 }
 
 const testDefinition = {
-  excelFileName: 'dt_range.xls',
+  excelFileName: 'dt_range.xlsx',
   excelTableNames: ['multiplicity', 'rangeObject'],
   validator: new ValidatorObject({ expected, targetTableName: 'multiplicity' }),
   tableName: 'rangeObject'

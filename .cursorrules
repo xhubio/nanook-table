@@ -8,6 +8,6 @@
 ; - Max 3 function parameters
 ; - No namespace imports — import only what you need
 ; - Use .js extension in relative ESM imports
-; - xlsx: use default import (import XLSX from 'xlsx'), NOT namespace import
+; - spreadsheets: read with exceljs (import ExcelJS from 'exceljs'), .xlsx only; the xlsx (SheetJS) package is not a dependency any more
 ; - Tests: Vitest, in tests/ directory, pattern *.test.ts
 ; - Build: npm run build | Test: npm test | Lint: npm run lint

@@ -1,7 +1,7 @@
 ---
 name: generate-test-data
 description: >
-  nanook.xhub: Generate test data from an existing Nanook decision table (XLSX/XLS) with
+  nanook.xhub: Generate test data from an existing Nanook decision table (XLSX) with
   @xhubio/nanook-table: inspect the workbook, register or write the generators it calls,
   write one JSON fixture per test case, check the count and use the fixtures in Vitest or
   Playwright tests. Use when a table already exists and the user wants test data, fixtures or
@@ -75,7 +75,7 @@ Run `inspect-workbook.mts` and read the output **before** generating anything. N
 - Warnings about references in columns that are not executed matter only if another column
   references that column.
 
-If the user only gave a folder, look for `*.xlsx`/`*.xls` there and ask which workbook is meant
+If the user only gave a folder, look for `*.xlsx` there (a legacy `*.xls` must be saved as `.xlsx` first) and ask which workbook is meant
 when there are several. Tables referenced across workbooks are not supported by the scripts:
 they load one file.
 
