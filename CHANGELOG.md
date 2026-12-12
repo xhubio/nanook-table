@@ -1,3 +1,17 @@
+# [4.0.0](https://github.com/xhubio/nanook-table/compare/v3.3.1...v4.0.0) (2026-12-12)
+
+
+* feat!: read workbooks with exceljs, .xlsx only ([36571c3](https://github.com/xhubio/nanook-table/commit/36571c33fb38ea34e8e54264b10af35f2b528e3c))
+
+
+### BREAKING CHANGES
+
+* legacy .xls workbooks are no longer read. loadFile rejects
+such a file with a message that says to save it as .xlsx. The public field
+ImporterXlsx.sheets now holds exceljs worksheets instead of SheetJS sheets.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
 ## [3.3.1](https://github.com/xhubio/nanook-table/compare/v3.3.0...v3.3.1) (2026-10-03)
 
 
